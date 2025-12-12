@@ -1,0 +1,83 @@
+<html>
+    
+    <head>
+        <link rel="stylesheet" href="static/css/bootstrap.min.css">
+        <style>
+        .container {
+            float: left;
+            width: 50%;
+            padding: 20px;
+            box-sizing: border-box;
+            
+        }
+        .tableContainer{
+            margin-left:150px;
+        }
+        
+    </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <h1 class="navbar-brand">Swift Bank</h1>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="Transaction.html">About</a></li>
+                        
+                        
+                        <li class="nav-item"><a class="nav-link" href="Transaction.html">Transaction</a></li>
+                    </ul>
+                    
+                </div>
+            </div>
+        </nav>
+        <div class="container" style="max-width: 500px;">
+            <h1>Transfer Form</h1>
+            <form>
+                <div class="form-group">
+                    <label for="amount">Amount:</label>
+                    <input type="number" step="0.02" class="form-control" id="amount" name="Amount">
+                </div>
+                <div class="form-group">
+                    <label for="accNo">Receiver Account Number:</label>
+                    <input type="number" class="form-control" id="accNo" name="AccNo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reason">Receiver Name:</label>
+                    Transaction Reason: <input type="text" class="form-control" id="reason" name="reason" >
+                </div>
+    
+                <div class="form-group">
+                    <label for="receiverName">Receiver Name:</label>
+                    <input type="text" class="form-control" id="receiverName" name="receiverName" readonly>
+                </div>
+                <button type="submit" class="btn btn-primary">Transfer</button>
+            </form>
+        </div>
+        <div class="container tableContainer" style="max-width:500px;">
+            <table style="border:0.1px solid lightgray">
+                <tr>
+                    <th style="border:0.1px solid lightgray">Reason</th>
+                    <th style="border:0.1px solid lightgray">Amount</th>
+                    <th style="border:0.1px solid lightgray">Receiver Name</th>
+                    <th style="border:0.1px solid lightgray">Balance</th>
+                </tr>
+    
+                <tr>
+                    <td >
+
+                    </td>
+                    <td>
+
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </body>
+    
+</html>

@@ -1,0 +1,142 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="static/css/bootstrap.min.css">
+    </head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <h1 class="navbar-brand">Swift Bank</h1>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml -auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+                    
+                    
+                </ul>
+                <a href="login.html" class="navbar-brand login" style="border-color: white; color:lightgray">Login</a>
+            </div>
+        </div>
+    </nav>
+<div class="container">
+    <div class="container mt-3">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-4">
+                    <h1 class="display-4">Personal Loans</h1>
+                    <p>Personal loans are versatile and can be used for various purposes, such as vacations, weddings, emergencies, medical 
+                        treatment, home renovations, debt consolidation, and more. They come in two forms: secured (backed by collateral) and unsecured (based on your creditworthiness). Repayment terms typically range from 24 to 84 months.</p>
+                </div>
+                <div class="mb-4">
+                    <h1 class="display-4">Auto Loans</h1>
+                    <p>Auto loans are secured loans specifically for purchasing vehicles. The vehicle itself serves as collateral, and repayment terms usually range from three to seven years. You can obtain auto loans from credit unions, banks, online lenders, or car dealerships.</p>
+                </div>
+                <div class="mb-4">
+                    <h1 class="display-4">Student Loans</h1>
+                    <p>Student loans are designed for educational expenses, including tuition, fees, and living costs at accredited schools. There are federal and private student loans, each with specific terms and eligibility criteria.</p>
+                </div>
+                <div class="mb-4">
+                    <h1 class="display-4">Mortgage Loans</h1>
+                    <p>Mortgage loans are used to buy or refinance homes. They have longer repayment terms (often 15 or 30 years) and are secured by the property itself.</p>
+                </div>
+                <div class="mb-4">
+                    <h1 class="display-4">Home Equity Loans</h1>
+                    <p>Home equity loans allow homeowners to borrow against the equity in their homes. The loan amount is based on the home’s value minus any existing mortgage balance.</p>
+                </div>
+                <div class="mb-4">
+                    <h1 class="display-4">Credit Builder Loans</h1>
+                    <p>These loans help build or improve credit by allowing borrowers to make regular payments. The funds are typically held in an account until the loan is repaid.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="mb-3">Loan Calculator</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount:</label>
+                        <input type="number" step="0.01" class="form-control" id="loanAmount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="months">Months:</label>
+                        <input type="number" step="0.01" class="form-control" id="months" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Interest Rate:</label>
+                        <input type="number" step="0.01" class="form-control" id="interest" required>
+                    </div>
+                    <hr>
+                    <div class="form-group">
+                        <label for="monthlyPayment">Monthly Payment:</label>
+                        <input type="number" step="0.01" class="form-control" id="monthlyPayment" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="totalInterest">Total Interest:</label>
+                        <input type="number" step="0.01" class="form-control" id="totalInterest" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="totalPayment">Total Paid (with interest):</label>
+                        <input type="number" step="0.01" class="form-control" id="totalPayment" readonly>
+                    </div>
+                    <button type="button" class="btn btn-primary" onclick="calculatePayment()">Calculate</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearFields()">Clear</button>
+                </form>
+            </div>
+        </div>
+        </div>
+    </div>
+    
+    <script>
+        function calculatePayment() {
+            
+            var loanAmount = parseFloat(document.getElementById("loanAmount").value);
+            var monthNo = parseFloat(document.getElementById("months").value);
+            var rate = parseFloat(document.getElementById("interest").value);
+
+            var payment = loanAmount / monthNo;
+            
+
+            var totalInterest = (monthNo * rate * loanAmount) / 100;
+            
+
+            var totalAmountPayed = payment + totalInterest;
+            
+
+            
+            document.getElementById("monthlyPayment").value = payment.toFixed(2);
+            document.getElementById("totalInterest").value = totalInterest.toFixed(2);
+            document.getElementById("totalPayment").value = totalAmountPayed.toFixed(2);
+
+}
+function clearFields() {
+    document.getElementById("loanAmount").value = "";
+    document.getElementById("months").value = "";
+    document.getElementById("interest").value = "";
+    document.getElementById("monthlyPayment").value = "";
+    document.getElementById("totalInterest").value = "";
+    document.getElementById("totalPayment").value = "";
+}
+
+    </script>
+    </body>
+    <footer class="bg-dark text-light py-4" style="margin-top:100px">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h1>Contact Info</h1>
+                    <p>Email: swiftBank@gmail.com</p>
+                    <p>Phone: 0344444444</p>
+                    <p>Visit us in person</p>
+                </div>
+                <div class="col-md-6">
+                    <h1>Community Support</h1>
+                    <p>Email: CommunitySup@gmail.com</p>
+                    <p>Account Number (Swift Bank): 10232345523</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center py-2">
+            © 2024 Swift Bank. All rights reserved.
+        </div>
+    </footer>
+    </html>
